@@ -129,6 +129,7 @@ class InspirationFactory {
   }
 }
 
+´´´
 
 ### 3.3 Patrones Estructurales
 
