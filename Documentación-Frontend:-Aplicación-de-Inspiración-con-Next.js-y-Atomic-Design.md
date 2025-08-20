@@ -128,3 +128,179 @@ class InspirationFactory {
     }
   }
 }
+
+### 3.3 Patrones Estructurales
+
+#### 3.3.1 Composite
+
+Permite componer objetos en estructuras de árbol para representar jerarquías de parte-todo. Composite permite a los clientes tratar objetos individuales y composiciones de objetos de manera uniforme.
+
+Implícitamente, este patrón se manifiesta en la forma en que los componentes de React se anidan:
+
+Una Página es un compuesto de Organismos, que a su vez son compuestos de Moléculas, que son compuestos de Átomos. React maneja esta composición de manera nativa, permitiendo tratar el árbol de componentes de la UI de forma uniforme.
+
+### 3.4 Patrones de Comportamiento
+
+#### 3.4.1 Strategy
+
+Define una familia de algoritmos, encapsula cada uno y los hace intercambiables. Strategy permite que el algoritmo varíe independientemente de los clientes que lo utilizan.
+
+Aplicado directamente en `src/lib/inspirationStrategies.ts`:
+
+Hemos definido diferentes estrategias para manejar los detalles específicos de cada tipo de inspiración (imágenes, videos, frases).
+
+La página de búsqueda (SearchPage) no necesita saber cómo se generan las palabras clave sugeridas o cuál es el texto de placeholder específico para cada tipo; simplemente invoca el método `getSuggestedKeywords()` o `getSearchPlaceholder()` de la estrategia activa. Esto permite cambiar o añadir nuevas lógicas de inspiración sin afectar el código de la UI.
+
+### 3.5 Patrones Específicos de React/Next.js
+
+#### 3.5.1 Custom Hooks
+
+Aunque no es un patrón GoF, los Custom Hooks son un patrón fundamental en React para la reutilización de lógica con estado.
+
+Se pueden usar para encapsular lógica de búsqueda, gestión de inputs o cualquier efecto secundario, lo que mantiene los componentes limpios y enfocados en la UI. Por ejemplo, un `useSearch` hook podría manejar la lógica de la barra de búsqueda y el filtrado.
+
+## 4. Implementación con Atomic Design en Next.js
+
+Para construir las pantallas siguiendo el Diseño Atómico, los componentes se definen en niveles jerárquicos de menor a mayor complejidad.
+
+### 4.1 Jerarquía de Componentes
+
+#### 4.1.1 Átomos
+
+Elementos básicos e independientes de la UI. Son componentes reutilizables que por sí solos cumplen una función específica.
+
+- **Button.tsx**: Un botón genérico y estilizado.
+  - **Responsabilidad**: Renderizar un elemento de botón HTML con estilos de Tailwind CSS y manejar eventos de clic.
+  - **Props**: `onClick`, `children` (contenido del botón), `variant` (para estilos como primario, secundario, etc.), `className`.
+  - **Uso**: Se utilizará tanto para los botones de categoría (SelectPage) como para los "chips" de palabras clave (KeywordList).
+
+- **Input.tsx**: Un campo de texto para la entrada de usuario.
+  - **Responsabilidad**: Renderizar un elemento de input HTML con estilos de Tailwind CSS y manejar cambios de valor.
+  - **Props**: `value`, `onChange`, `placeholder`, `type`, `className`.
+  - **Uso**: Componente principal para la barra de búsqueda.
+
+#### 4.1.2 Moléculas
+
+Combinaciones de átomos que forman componentes más complejos, pero de funcionalidad definida.
+
+- **KeywordList.tsx**: Una lista de botones de palabras clave (chips).
+  - **Responsabilidad**: Agrupar y renderizar una colección de botones, permitiendo la selección o visualización de palabras clave.
+  - **Props**: `keywords` (array de strings), `onKeywordSelect` (función callback para manejar la selección de una palabra clave), `className`.
+  - **Uso**: Mostrar las sugerencias de búsqueda en la SearchPage.
+
+#### 4.1.3 Organismos / Páginas
+
+Estructuras mayores que ensamblan múltiples moléculas y átomos para formar secciones completas o páginas enteras. En Next.js, estas suelen ser las `page.tsx`.
+
+- **`src/app/select/page.tsx` (SelectPage)**:
+  - **Responsabilidad**: Orquestar los átomos `Button` para mostrar las opciones de tipo de inspiración (imágenes, frases, videos) de forma centrada.
+  - **Composición**: Utiliza múltiples instancias del átomo `Button`.
+  - **Interacción**: Cada `Button` de categoría navega a la `SearchPage`, pasando el tipo seleccionado como parámetro de URL.
+
+- **`src/app/search/page.tsx` (SearchPage)**:
+  - **Responsabilidad**: Mostrar la barra de búsqueda y las sugerencias de palabras clave, adaptando su contenido según el tipo de inspiración seleccionado. También iniciará la lógica de búsqueda.
+  - **Composición**: Compone el átomo `Input` para la barra de búsqueda y la molécula `KeywordList` para las sugerencias.
+  - **Lógica**: Consume la estrategia de inspiración adecuada (obtenida del `InspirationFactory`) basada en el parámetro de URL `type`.
+
+### 4.2 Estructura de Archivos y Rutas del Proyecto
+
+Bajo la estructura de Next.js con el directorio `app/`, los componentes se organizan en carpetas siguiendo el Atomic Design, y se definen las rutas requeridas.
+src/
+├── components/
+│ ├── atoms/
+│ │ ├── Button.tsx # Componente botón genérico.
+│ │ └── Input.tsx # Componente input de texto.
+│ └── molecules/
+│ └── KeywordList.tsx # Componente lista de palabras clave.
+├── lib/
+│ └── inspirationStrategies.ts # Lógica para las estrategias de inspiración y fábrica.
+└── app/
+├── select/
+│ └── page.tsx # Ruta: /select (Página de inicio/selección).
+└── search/
+└── page.tsx # Ruta: /search (Página de búsqueda).
+
+text
+
+- Cada página (`page.tsx`) está definida como un componente funcional de React/Next.js.
+- La navegación entre pantallas se maneja mediante enlaces `<Link>` de Next.js.
+- El estado necesario (ej. `type` de inspiración) se pasa a través de query parameters en la URL (por ejemplo, `/search?type=images`). Esto permite que la página de búsqueda conozca el tipo de inspiración seleccionado sin necesidad de un estado global complejo, cumpliendo con la idea de pasar estado mediante props (a través de los parámetros de ruta de la URL).
+- Las rutas `/select` y `/search` están claramente definidas en el sistema de archivos, siguiendo la convención de Next.js App Router.
+
+## 5. Flujo de Navegación y Gestión de Estado
+
+La navegación entre las pantallas de selección y búsqueda se realiza utilizando los componentes `<Link>` de Next.js. Cuando el usuario selecciona un tipo de inspiración en `/select`, se construye un enlace que incluye un query parameter en la URL.
+
+**Ejemplo de Navegación en `src/app/select/page.tsx`**:
+
+```typescript
+// ... imports
+import Link from 'next/link';
+
+export default function SelectPage() {
+  return (
+    <div className="flex flex-col items-center justify-center min-h-screen p-4 bg-gray-100 rounded-lg">
+      <h1 className="text-4xl font-bold mb-8 text-gray-800 rounded-lg">Elige tu inspiración</h1>
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-6 rounded-lg">
+        <Link href="/search?type=images">
+          <Button variant="primary" className="p-6 text-xl rounded-xl shadow-lg hover:shadow-xl transition-shadow duration-300">
+            Imágenes 🖼️
+          </Button>
+        </Link>
+        <Link href="/search?type=videos">
+          <Button variant="primary" className="p-6 text-xl rounded-xl shadow-lg hover:shadow-xl transition-shadow duration-300">
+            Videos 🎬
+          </Button>
+        </Link>
+        <Link href="/search?type=phrases">
+          <Button variant="primary" className="p-6 text-xl rounded-xl shadow-lg hover:shadow-xl transition-shadow duration-300">
+            Frases 💬
+          </Button>
+        </Link>
+      </div>
+    </div>
+  );
+}
+Ejemplo de Acceso al Estado en src/app/search/page.tsx:
+
+typescript
+// ... imports
+import { useSearchParams } from 'next/navigation'; // Para acceder a los query params
+import { InspirationFactory } from '../../lib/inspirationStrategies'; // Importar la fábrica
+
+export default function SearchPage() {
+  const searchParams = useSearchParams();
+  const inspirationType = searchParams.get('type') || 'default'; // 'default' o un valor por defecto
+  const strategy = InspirationFactory.getStrategy(inspirationType);
+
+  // Utilizar la estrategia para obtener placeholders y palabras clave sugeridas
+  const placeholder = strategy.getSearchPlaceholder();
+  const suggestedKeywords = strategy.getSuggestedKeywords();
+
+  return (
+    <div className="flex flex-col items-center justify-center min-h-screen p-4 bg-gray-100 rounded-lg">
+      <h1 className="text-3xl font-bold mb-6 text-gray-800 rounded-lg">Búsqueda de {inspirationType.toUpperCase()}</h1>
+      <Input
+        placeholder={placeholder}
+        className="w-full max-w-xl p-3 mb-6 border rounded-lg shadow-sm focus:ring-blue-500 focus:border-blue-500 rounded-xl"
+      />
+      <h2 className="text-xl font-semibold mb-3 text-gray-700 rounded-lg">Sugerencias:</h2>
+      <KeywordList
+        keywords={suggestedKeywords}
+        onKeywordSelect={(keyword) => console.log(`Buscando por: ${keyword}`)}
+        className="flex flex-wrap justify-center gap-3 rounded-lg"
+      />
+    </div>
+  );
+}
+
+Este enfoque de pasar estado vía URL (query parameters) es simple y efectivo para las necesidades actuales, eliminando la necesidad de una solución de gestión de estado global más compleja para este primer corte.
+
+6. Próximos Pasos y Consideraciones
+Integración de la IA: Implementar la lógica de llamada a la IA para el filtrado de resultados de búsqueda.
+
+Pantalla de Resultados: Desarrollar la visualización de los resultados de búsqueda y la selección por parte del usuario.
+
+Tablero Interactivo: Crear el tablero editable donde el usuario puede manipular los elementos seleccionados. Esto requerirá considerar patrones de estado más complejos o librerías de estado global (como Zustand o React Context) a medida que la aplicación crezca.
+
+Persistencia de Datos: Considerar cómo se guardarán los tableros y preferencias del usuario (ej. con Firestore).
