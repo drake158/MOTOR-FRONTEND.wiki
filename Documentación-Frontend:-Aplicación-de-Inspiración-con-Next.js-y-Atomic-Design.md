@@ -1,5 +1,4 @@
-Documentación Frontend: Aplicación de Inspiración con Next.js y Atomic Design
-Este documento detalla la arquitectura frontend de la aplicación de inspiración, construida con Next.js y siguiendo los principios de Atomic Design. Se explican los principios SOLID y los patrones de diseño aplicados, junto con la estructura de componentes y archivos, enfocándose en las pantallas de selección de tipo de inspiración y búsqueda inicial.
+# Este documento detalla la arquitectura frontend de la aplicación de inspiración, construida con Next.js y siguiendo los principios de Atomic Design. Se explican los principios SOLID y los patrones de diseño aplicados, junto con la estructura de componentes y archivos, enfocándose en las pantallas de selección de tipo de inspiración y búsqueda inicial.
 
 1. Visión General del Proyecto
 La aplicación de inspiración permite a los usuarios buscar y gestionar contenido creativo (videos, imágenes, frases). El flujo principal se divide en varias etapas:
