@@ -98,8 +98,8 @@ Tenemos una fábrica que, dado un tipo de inspiración (ej. "images", "videos"),
 
 Esto desacopla el código cliente de la creación de objetos concretos, permitiendo añadir nuevos tipos de inspiración sin modificar la lógica que los utiliza.
 
-```typescript
-// Ejemplo conceptual en src/lib/inspirationStrategies.ts
+
+
 interface IInspirationStrategy {
   getSearchPlaceholder(): string;
   getSuggestedKeywords(): string[];
@@ -129,7 +129,6 @@ class InspirationFactory {
   }
 }
 
-´´´
 
 ### 3.3 Patrones Estructurales
 
