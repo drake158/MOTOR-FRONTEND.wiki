@@ -129,6 +129,7 @@ class InspirationFactory {
   }
 }
 
+
 ### 3.3 Patrones Estructurales
 
 #### 3.3.1 Composite
@@ -244,23 +245,24 @@ export default function SelectPage() {
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6 rounded-lg">
         <Link href="/search?type=images">
           <Button variant="primary" className="p-6 text-xl rounded-xl shadow-lg hover:shadow-xl transition-shadow duration-300">
-            Imágenes 🖼️
+            Imágenes 
           </Button>
         </Link>
         <Link href="/search?type=videos">
           <Button variant="primary" className="p-6 text-xl rounded-xl shadow-lg hover:shadow-xl transition-shadow duration-300">
-            Videos 🎬
+            Videos 
           </Button>
         </Link>
         <Link href="/search?type=phrases">
           <Button variant="primary" className="p-6 text-xl rounded-xl shadow-lg hover:shadow-xl transition-shadow duration-300">
-            Frases 💬
+            Frases 
           </Button>
         </Link>
       </div>
     </div>
   );
 }
+
 Ejemplo de Acceso al Estado en src/app/search/page.tsx:
 
 typescript
