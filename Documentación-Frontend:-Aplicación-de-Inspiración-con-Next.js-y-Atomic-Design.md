@@ -263,7 +263,9 @@ export default function SelectPage() {
   );
 }
 
+
 Ejemplo de Acceso al Estado en src/app/search/page.tsx:
+
 
 typescript
 // ... imports
@@ -296,11 +298,15 @@ export default function SearchPage() {
   );
 }
 
+
+
 Este enfoque de pasar estado vía URL (query parameters) es simple y efectivo para las necesidades actuales, eliminando la necesidad de una solución de gestión de estado global más compleja para este primer corte.
+
+Diagrama uml:
 
 6. Próximos Pasos y Consideraciones
 Integración de la IA: Implementar la lógica de llamada a la IA para el filtrado de resultados de búsqueda.
-
+<img width="2948" height="659" alt="uml frontend" src="https://github.com/user-attachments/assets/9c5d6573-39b7-4840-91f7-a76a3ea0e15c" />
 Pantalla de Resultados: Desarrollar la visualización de los resultados de búsqueda y la selección por parte del usuario.
 
 Tablero Interactivo: Crear el tablero editable donde el usuario puede manipular los elementos seleccionados. Esto requerirá considerar patrones de estado más complejos o librerías de estado global (como Zustand o React Context) a medida que la aplicación crezca.
