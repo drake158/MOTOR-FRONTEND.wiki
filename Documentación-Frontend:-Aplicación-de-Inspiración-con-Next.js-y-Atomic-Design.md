@@ -305,7 +305,7 @@ Diagrama uml:
 
 6. Próximos Pasos y Consideraciones
 Integración de la IA: Implementar la lógica de llamada a la IA para el filtrado de resultados de búsqueda.
-<img width="1000" height="500" alt="uml frontend" src="https://github.com/user-attachments/assets/9c5d6573-39b7-4840-91f7-a76a3ea0e15c" />
+<img src="https://github.com/user-attachments/assets/9c5d6573-39b7-4840-91f7-a76a3ea0e15c" width="600" />
 Pantalla de Resultados: Desarrollar la visualización de los resultados de búsqueda y la selección por parte del usuario.
 
 Tablero Interactivo: Crear el tablero editable donde el usuario puede manipular los elementos seleccionados. Esto requerirá considerar patrones de estado más complejos o librerías de estado global (como Zustand o React Context) a medida que la aplicación crezca.
