@@ -302,10 +302,10 @@ export default function SearchPage() {
 Este enfoque de pasar estado vía URL (query parameters) es simple y efectivo para las necesidades actuales, eliminando la necesidad de una solución de gestión de estado global más compleja para este primer corte.
 
 Diagrama uml:
-
+<img width="1318" height="295" alt="uml frontend" src="https://github.com/user-attachments/assets/e388f315-8d43-4f67-b14a-dae05c80a125" />
 6. Próximos Pasos y Consideraciones
 Integración de la IA: Implementar la lógica de llamada a la IA para el filtrado de resultados de búsqueda.
-<img src="https://github.com/user-attachments/assets/9c5d6573-39b7-4840-91f7-a76a3ea0e15c" width="600" />
+
 Pantalla de Resultados: Desarrollar la visualización de los resultados de búsqueda y la selección por parte del usuario.
 
 Tablero Interactivo: Crear el tablero editable donde el usuario puede manipular los elementos seleccionados. Esto requerirá considerar patrones de estado más complejos o librerías de estado global (como Zustand o React Context) a medida que la aplicación crezca.
