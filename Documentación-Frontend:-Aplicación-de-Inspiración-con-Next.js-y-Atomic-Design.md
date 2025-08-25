@@ -263,10 +263,10 @@ export default function SelectPage() {
   );
 }
 
+```
 
 Ejemplo de Acceso al Estado en src/app/search/page.tsx:
 
-```
 ```typescript
 // ... imports
 import { useSearchParams } from 'next/navigation'; // Para acceder a los query params
