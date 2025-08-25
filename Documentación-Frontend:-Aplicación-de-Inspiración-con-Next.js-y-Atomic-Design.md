@@ -266,8 +266,8 @@ export default function SelectPage() {
 
 Ejemplo de Acceso al Estado en src/app/search/page.tsx:
 
-
-typescript
+```
+```typescript
 // ... imports
 import { useSearchParams } from 'next/navigation'; // Para acceder a los query params
 import { InspirationFactory } from '../../lib/inspirationStrategies'; // Importar la fábrica
@@ -297,8 +297,7 @@ export default function SearchPage() {
     </div>
   );
 }
-
-
+```
 
 Este enfoque de pasar estado vía URL (query parameters) es simple y efectivo para las necesidades actuales, eliminando la necesidad de una solución de gestión de estado global más compleja para este primer corte.
 
